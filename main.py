@@ -13,3 +13,6 @@ def read_root():
 def contact():
     data="вы попали на страницу контакт"
     return PlainTextResponse(content=data,media_type="text/plain")
+@app.get("/text",response_class=PlainTextResponse)
+def root_text():
+    return "Hello ABOBBBBBOOOOO.cooommm"
