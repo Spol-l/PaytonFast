@@ -16,3 +16,6 @@ def contact():
 @app.get("/text",response_class=PlainTextResponse)
 def root_text():
     return "Hello ABOBBBBBOOOOO.cooommm"
+@app.get("/users/{id}")
+def get_user(id: int):
+    return {"id_users":id}
