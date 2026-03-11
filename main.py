@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Path
 from fastapi.encoders import jsonable_encoder
 from starlette.responses import HTMLResponse, JSONResponse, Response, PlainTextResponse
 
@@ -16,6 +16,18 @@ def contact():
 @app.get("/text",response_class=PlainTextResponse)
 def root_text():
     return "Hello ABOBBBBBOOOOO.cooommm"
-@app.get("/users/{id}")
+@app.get("/users_id/{id}")
 def get_user(id: int):
     return {"id_users":id}
+@app.get("/users/admin")
+def get_admin():
+    return{"Hello":"Aboba"}
+@app.get("/users/{name}")
+def users(name: str):
+    return{"user_name":name}
+@app.get("/users_name/{name}")
+def users(name:str =Path(min_length=3, max_length=20)):
+    return {"name":name}
+@app.get("/users_age/{age}")
+def users(age:int =Path(ge=18, lt=111)):
+    return {"age":age}
